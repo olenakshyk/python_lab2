@@ -29,7 +29,7 @@ class Theatre:
 
     def announce(self):
         sch = min(self.__timetable, key = lambda x: (x.datetime - datetime.datetime.now()).total_seconds())
-        sch.play.announce()
+        sch.play.perform()
         print(f"On {sch.datetime}")
         self.__timetable = list(filter(lambda x: (x.datetime - datetime.datetime.now()).total_seconds() > 0, self.__timetable))
 
